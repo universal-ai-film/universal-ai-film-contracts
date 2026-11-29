@@ -1,0 +1,5 @@
+* text=auto
+contracts/*.schema.json text eol=lf
+LICENSE text eol=lf
+docs/PROVENANCE.md text eol=lf
+pom.xml text eol=lf
