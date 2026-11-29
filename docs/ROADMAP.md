@@ -11,4 +11,6 @@
 - S1: Studio aligns applicable interchange boundaries without implementing speculative integrations.
 - E1: organization documentation reflects four independent products.
 
+C0–C4 implementation is in place. C5 remains pending signed staging, owner publication approval, remote consumer verification and GitHub release.
+
 No release or migration is implied by this roadmap. Keep historical releases immutable. No paid infrastructure required.
