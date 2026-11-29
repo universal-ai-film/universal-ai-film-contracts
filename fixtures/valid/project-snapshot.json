@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.0",
+  "source_schema_version": "2.0",
+  "project_id": "fixture",
+  "revision": 1,
+  "phase": "discovery",
+  "gates": {
+    "script": {
+      "approved": false
+    },
+    "visual_bible": {
+      "approved": false
+    },
+    "storyboard": {
+      "approved": false
+    }
+  },
+  "shots": [],
+  "memory_anchors": [],
+  "authorization": {
+    "production_go": false,
+    "provider_job_allowed": false,
+    "publication_allowed": false
+  },
+  "workflow": {
+    "proposal_count": 1,
+    "pending_gate_proposal_count": 0,
+    "locked_shot_count": 0
+  }
+}

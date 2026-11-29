@@ -1,0 +1,3 @@
+# Independent validation
+
+Use Node.js 22 and `npm install --ignore-scripts`, then `npm test`. Ajv is a development-only validator, not a consumer dependency. Fixtures are synthetic and contain no real production authority. Tests compile the three schemas using local references only, check positive and negative fixtures, all 48 specialist/stage combinations directly and nested in Project Bible, and selected authority and structural constraints. Schema validity does not establish runtime authorization or all business invariants. Lockfile and hosted CI are pending; dependency resolution is not yet fully reproducible.
