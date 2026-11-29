@@ -36,3 +36,20 @@ with zipfile.ZipFile(portable) as archive:
         assert archive.read(name) == data, name
 for artifact in (jar, portable):
     print(hashlib.sha256(artifact.read_bytes()).hexdigest(), artifact.name)
+
+# Companion archives contain real schema sources and Markdown documentation.
+for classifier, expected in (
+    ("sources", {k: v for k, v in payload.items()
+                 if k.startswith("contracts/") or k == "LICENSE"}),
+    ("javadoc", {p.relative_to(root).as_posix(): p.read_bytes()
+                 for p in [root / "README.md", root / "LICENSE",
+                           *sorted((root / "docs").glob("*.md"))]}),
+):
+    companion = jar.with_name(jar.stem + "-" + classifier + ".jar")
+    with zipfile.ZipFile(companion) as archive:
+        names = archive.namelist()
+        assert len(names) == len(set(names)), classifier
+        assert set(n for n in names if not n.endswith("/")) == set(expected) | metadata, classifier
+        for name, data in expected.items():
+            assert archive.read(name) == data, name
+    print(hashlib.sha256(companion.read_bytes()).hexdigest(), companion.name)

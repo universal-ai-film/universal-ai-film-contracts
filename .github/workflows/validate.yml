@@ -53,6 +53,10 @@ jobs:
           python3 scripts/package-contracts.py target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar target/contracts.zip
           cmp "$RUNNER_TEMP/contracts-first/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar" target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar
           cmp "$RUNNER_TEMP/contracts-first/contracts.zip" target/contracts.zip
+          for classifier in sources javadoc; do
+            name="universal-ai-film-contracts-1.0.0-SNAPSHOT-$classifier.jar"
+            cmp "$RUNNER_TEMP/contracts-first/$name" "target/$name"
+          done
       - name: Verify independent Maven consumer
         shell: bash
         run: |
