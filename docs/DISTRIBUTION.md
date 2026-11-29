@@ -6,7 +6,7 @@ Keep one canonical contracts/ directory. Node.js and Ajv validate schemas and fi
 
 ## Artifact contract
 
-Proposed Maven coordinates: com.universalaifilm:universal-ai-film-contracts:1.0.0. Package schemas at contracts/<filename> in the JAR, preserving relative references. Include license and version/provenance metadata. The ZIP uses the same schema paths. Keep wire schema versions distinct from artifact release versions.
+Selected Maven coordinates: io.github.universal-ai-film:universal-ai-film-contracts:1.0.0. Package schemas at contracts/<filename> in the JAR, preserving relative references. Include license and version/provenance metadata. The ZIP uses the same schema paths. Keep wire schema versions distinct from artifact release versions.
 
 Use pinned build tooling, deterministic archive settings and independent validation and packaging steps. CI must gate packaging on validation, compare extracted schema bytes against canonical sources, reject unexpected payloads and verify reproducibility. Publish checksums externally; do not embed a self-referential archive digest. Pin consumer dependencies and verify trusted release provenance.
 
@@ -14,7 +14,7 @@ Use pinned build tooling, deterministic archive settings and independent validat
 
 Agent resolves the resource JAR at build time and validates locally using its own Java adapter. Director bundles verified standalone copies during packaging. Studio will use an appropriate pinned distribution when implemented. No runtime network resolution or shared internal domain models.
 
-Evaluate Maven Central and GitHub Packages for free publishing, authentication, namespace ownership and clean consumer CI access before choosing a registry. Do not assume publication or registry access exists. GitHub Releases is the proposed ZIP channel. No credentials in source or logs; publication requires explicit owner approval. No paid services without separate approval.
+Maven Central is the selected Java registry; the owner confirmed namespace verification. GitHub Releases is the selected ZIP channel. Publication configuration and remote consumer resolution remain pending. No credentials in source or logs; publication requires explicit owner approval. No paid services without separate approval.
 
 ## Acceptance
 
