@@ -35,6 +35,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: maven
+          cache-dependency-path: pom.xml
+      - name: Report build tool versions
+        run: |
+          mvn --version
+          python3 --version
       - name: Build and verify twice
         shell: bash
         run: |
