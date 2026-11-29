@@ -1,6 +1,19 @@
 {
-  "name": "universal-ai-film-contracts-validation",
-  "private": true,
+  "name": "@universal-ai-film/contracts",
+  "version": "1.0.0",
+  "description": "Canonical Universal AI Film interoperability JSON schemas",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/universal-ai-film/universal-ai-film-contracts.git"
+  },
+  "files": [
+    "contracts/*.schema.json",
+    "docs/PROVENANCE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "node tests/validate.cjs"
   },
