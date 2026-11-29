@@ -1,11 +1,11 @@
 # Local distribution build
 
-Use Node 22, Maven 3.10.2, JDK 25 and Python 3.12. Python is a build-only standard-library ZIP verifier, not a consumer dependency.
+Use Node 22, JDK 25 and Python 3.12. The Maven Wrapper pins Maven 3.10.2 with distribution SHA-256 verification. On Windows use mvnw.cmd instead of sh mvnw. Python is a build-only standard-library ZIP verifier, not a consumer dependency.
 
 Run npm ci --ignore-scripts and npm test before packaging.
 
 ```sh
-mvn -B package
+sh mvnw -B package
 python3 scripts/package-contracts.py target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar target/contracts.zip
 ```
 
