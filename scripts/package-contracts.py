@@ -18,10 +18,10 @@ with zipfile.ZipFile(jar) as archive:
     for name, data in payload.items():
         assert archive.read(name) == data, name
     metadata = {"META-INF/MANIFEST.MF",
-                "META-INF/maven/com.universalaifilm/universal-ai-film-contracts/pom.xml",
-                "META-INF/maven/com.universalaifilm/universal-ai-film-contracts/pom.properties"}
+                "META-INF/maven/io.github.universal-ai-film/universal-ai-film-contracts/pom.xml",
+                "META-INF/maven/io.github.universal-ai-film/universal-ai-film-contracts/pom.properties"}
     assert set(n for n in names if not n.endswith("/")) == set(payload) | metadata
-    version = archive.read("META-INF/maven/com.universalaifilm/universal-ai-film-contracts/pom.properties")
+    version = archive.read("META-INF/maven/io.github.universal-ai-film/universal-ai-film-contracts/pom.properties")
 payload["version.properties"] = version
 portable.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(portable, "w", compression=zipfile.ZIP_STORED) as archive:
