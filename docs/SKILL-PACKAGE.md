@@ -1,0 +1,11 @@
+# Skill package format 1.0.0
+
+The manifest is skill-package.json at the archive root. The schema defines the seven-skill Director distribution, not arbitrary third-party skills. Release versions are stable SemVer triples; prereleases are not supported in format 1.0.0. Wire versions are distinct: Project Bible 2.0, handoff 2.0, snapshot 1.0. Future wire versions require explicit specification and compatibility review.
+
+Each skill declares its exact consumed and produced wire contracts, including empty maps when none apply. The synthetic fixture illustrates metadata shape, not audited real skill dependencies or actual hashes. Director adoption must audit each skill's instructions and references before declaring dependencies.
+
+contracts.sha256 identifies the exact published Contracts ZIP bytes, not the containing skill archive. source_revision identifies the Director Git commit. files maps every skill payload path to the SHA-256 of its raw bytes. The manifest itself is excluded from this inventory. The distribution may include LICENSE at root; it must be covered by the externally trusted archive digest. No other unlisted payload is allowed. All seven entrypoints are required.
+
+Consumers must pin an externally trusted skill archive digest and Contracts release/digest, validate the manifest, and explicitly allow tested package/release/wire combinations. Schema validity alone does not imply compatibility. Reject duplicate JSON keys, duplicate archive entries, case collisions, traversal, absolute paths, symlinks, nonregular entries, unexpected files, missing inventory entries, hash mismatches and unresolved or remote references. Enforce bounded archive size, expanded size, entry count and per-file size before loading. Exact operational limits belong to consumer policy. Never execute bundled scripts automatically; Agent treats them as inert bytes. Director standalone runtime behavior is unchanged. Pin accepted package identity for the run; no automatic upgrades.
+
+This specification grants no creative approval, execution permission, budget or publication authority. Consumers enforce their own deterministic policies. The JSON schema checks structural constraints only; archive inspection, digest verification, dependency completeness and supported-version resolution require consumer tests.
