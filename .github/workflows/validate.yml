@@ -39,17 +39,17 @@ jobs:
           cache-dependency-path: pom.xml
       - name: Report build tool versions
         run: |
-          mvn --version
+          sh mvnw --version
           python3 --version
       - name: Build and verify twice
         shell: bash
         run: |
-          mvn -B package
+          sh "$GITHUB_WORKSPACE/mvnw" -B package
           python3 scripts/package-contracts.py target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar target/contracts.zip
           mkdir -p "$RUNNER_TEMP/contracts-first"
           cp target/*.jar target/contracts.zip "$RUNNER_TEMP/contracts-first/"
           rm -rf target
-          mvn -B package
+          sh "$GITHUB_WORKSPACE/mvnw" -B package
           python3 scripts/package-contracts.py target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar target/contracts.zip
           cmp "$RUNNER_TEMP/contracts-first/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar" target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar
           cmp "$RUNNER_TEMP/contracts-first/contracts.zip" target/contracts.zip
@@ -58,8 +58,8 @@ jobs:
         run: |
           repo="$(mktemp -d)"
           consumer="$(mktemp -d)"
-          mvn -B -Dmaven.repo.local="$repo" org.apache.maven.plugins:maven-install-plugin:3.1.3:install-file -Dfile=target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar -DpomFile=pom.xml
+          sh "$GITHUB_WORKSPACE/mvnw" -B -Dmaven.repo.local="$repo" org.apache.maven.plugins:maven-install-plugin:3.1.3:install-file -Dfile=target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar -DpomFile=pom.xml
           cp tests/maven-consumer/* "$consumer/"
           cd "$consumer"
-          mvn -B -Dmaven.repo.local="$repo" org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=classpath.txt
+          sh "$GITHUB_WORKSPACE/mvnw" -B -Dmaven.repo.local="$repo" org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=classpath.txt
           java --class-path "$(cat classpath.txt)" VerifyContracts.java "$GITHUB_WORKSPACE"
