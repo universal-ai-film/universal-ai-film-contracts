@@ -24,6 +24,18 @@ jobs:
         run: npm test
       - name: Verify lockfile unchanged
         run: git diff --exit-code -- package-lock.json
+      - name: Verify independent npm consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          consumer="$(mktemp -d)"
+          npm pack --ignore-scripts --pack-destination "$consumer"
+          archive="$consumer/universal-ai-film-contracts-1.0.0.tgz"
+          tar -tzf "$archive" | sort
+          cd "$consumer"
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund --save-exact "$archive"
+          node "$GITHUB_WORKSPACE/tests/npm-consumer.cjs" "$GITHUB_WORKSPACE" "$consumer"
   package:
     needs: validate
     runs-on: ubuntu-24.04
