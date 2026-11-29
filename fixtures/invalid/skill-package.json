@@ -1,0 +1,14 @@
+{
+  "package_format_version": "1.0.0",
+  "package_id": "example-package",
+  "package_version": "3.1.0",
+  "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contracts": {
+    "release_version": "1.0.0",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "skills": {},
+  "files": {
+    "skills/example/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+}
