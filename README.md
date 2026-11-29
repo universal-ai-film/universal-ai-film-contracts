@@ -6,7 +6,7 @@
 
 Technology-neutral, versioned interoperability specifications for AI filmmaking.
 
-[![Status](https://img.shields.io/badge/status-release_candidate-orange)](docs/ROADMAP.md)
+[![Status](https://img.shields.io/badge/status-Maven%20published-blue)](docs/ROADMAP.md)
 ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-2020--12-blue)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -14,7 +14,9 @@ Technology-neutral, versioned interoperability specifications for AI filmmaking.
 
 </div>
 
-> **V1.0.0 release candidate — not yet published.** Three filmmaking schemas are preserved unchanged from Director V2.7.0, alongside a generic skill package specification. Independent validation and distribution packaging are implemented; public publication and product adoption remain pending.
+> **V1.0.0 — Maven Central publication confirmed by the maintainer.** Three filmmaking schemas are preserved unchanged from Director V2.7.0, alongside a generic skill package specification. Independent validation and distribution packaging are implemented; Independent remote consumer verification and portable release asset acceptance remain pending. npm publication is deferred until Studio needs it.
+
+Maven coordinates: `io.github.universal-ai-film:universal-ai-film-contracts:1.0.0` ([Maven Central](https://central.sonatype.com/artifact/io.github.universal-ai-film/universal-ai-film-contracts/1.0.0)).
 
 ## 🎬 Vision
 
