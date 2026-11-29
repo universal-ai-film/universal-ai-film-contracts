@@ -13,3 +13,9 @@ After staging, inspect the deployment in Central Portal, verify validation and a
 References: https://central.sonatype.org/publish/requirements/ and https://central.sonatype.org/publish/publish-portal-maven/.
 
 Status: configuration proposed; signed build and remote staging not yet verified.
+
+## Manual staging workflow
+
+After explicit release approval, dispatch Stage Maven Central release on the matching stable vX.Y.Z tag. The workflow checks ancestry on main and POM version, runs reusable credential-free validation, then accesses the maven-central environment. Restrict that environment to approved release tags and configure required reviewers where available. Review the exact tagged workflow before dispatch. The workflow stages only; approve publication separately in Central Portal. Download the workflow artifact for the portable ZIP and checksums. Never rerun an uncertain deployment before checking Central Portal for an existing deployment.
+
+Signed execution and remote staging remain unverified until an approved release run.
