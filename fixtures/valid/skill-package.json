@@ -1,0 +1,90 @@
+{
+  "package_format_version": "1.0.0",
+  "director_version": "2.8.0",
+  "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contracts": {
+    "release_version": "1.0.0",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "skills": [
+    {
+      "id": "universal-ai-film-director",
+      "entrypoint": "skills/universal-ai-film-director/SKILL.md",
+      "consumes": {
+        "project-bible": "2.0"
+      },
+      "produces": {
+        "project-bible": "2.0"
+      }
+    },
+    {
+      "id": "film-storytelling",
+      "entrypoint": "skills/film-storytelling/SKILL.md",
+      "consumes": {
+        "project-bible": "2.0"
+      },
+      "produces": {
+        "handoff": "2.0"
+      }
+    },
+    {
+      "id": "film-visual-direction",
+      "entrypoint": "skills/film-visual-direction/SKILL.md",
+      "consumes": {
+        "project-bible": "2.0"
+      },
+      "produces": {
+        "handoff": "2.0"
+      }
+    },
+    {
+      "id": "film-cinematography",
+      "entrypoint": "skills/film-cinematography/SKILL.md",
+      "consumes": {
+        "project-bible": "2.0"
+      },
+      "produces": {
+        "handoff": "2.0"
+      }
+    },
+    {
+      "id": "film-video-production",
+      "entrypoint": "skills/film-video-production/SKILL.md",
+      "consumes": {
+        "project-bible": "2.0"
+      },
+      "produces": {
+        "handoff": "2.0"
+      }
+    },
+    {
+      "id": "film-sound-direction",
+      "entrypoint": "skills/film-sound-direction/SKILL.md",
+      "consumes": {
+        "project-bible": "2.0"
+      },
+      "produces": {
+        "handoff": "2.0"
+      }
+    },
+    {
+      "id": "film-continuity-qa",
+      "entrypoint": "skills/film-continuity-qa/SKILL.md",
+      "consumes": {
+        "project-bible": "2.0"
+      },
+      "produces": {
+        "handoff": "2.0"
+      }
+    }
+  ],
+  "files": {
+    "skills/universal-ai-film-director/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "skills/film-storytelling/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "skills/film-visual-direction/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "skills/film-cinematography/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "skills/film-video-production/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "skills/film-sound-direction/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "skills/film-continuity-qa/SKILL.md": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+}
