@@ -23,3 +23,27 @@ jobs:
         run: npm test
       - name: Verify lockfile unchanged
         run: git diff --exit-code -- package-lock.json
+  package:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build and verify twice
+        shell: bash
+        run: |
+          mvn -B package
+          python3 scripts/package-contracts.py target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar target/contracts.zip
+          mkdir -p "$RUNNER_TEMP/contracts-first"
+          cp target/*.jar target/contracts.zip "$RUNNER_TEMP/contracts-first/"
+          rm -rf target
+          mvn -B package
+          python3 scripts/package-contracts.py target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar target/contracts.zip
+          cmp "$RUNNER_TEMP/contracts-first/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar" target/universal-ai-film-contracts-1.0.0-SNAPSHOT.jar
+          cmp "$RUNNER_TEMP/contracts-first/contracts.zip" target/contracts.zip
