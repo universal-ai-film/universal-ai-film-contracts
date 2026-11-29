@@ -11,4 +11,4 @@ python3 scripts/package-contracts.py target/universal-ai-film-contracts-1.0.0-SN
 
 Both archives contain the canonical schema bytes, license and provenance. Maven metadata supplies artifact identity; ZIP version.properties copies Maven coordinates. CI compares two clean builds on the same runner. Cross-platform reproducibility is not established by this check.
 
-The snapshot is not a published release. Registry selection and remote consumer resolution remain separate acceptance tasks.
+The snapshot is not a published release. Maven Central is selected; remote consumer resolution remains a separate acceptance task.
