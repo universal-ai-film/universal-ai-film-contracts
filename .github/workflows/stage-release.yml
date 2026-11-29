@@ -1,0 +1,85 @@
+name: Stage Maven Central release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: central-release
+  cancel-in-progress: false
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check
+        shell: bash
+        run: |
+          [[ "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git merge-base --is-ancestor HEAD origin/main
+          version=$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("pom.xml").getroot().find("{http://maven.apache.org/POM/4.0.0}version").text)')
+          [[ "$GITHUB_REF_NAME" == "v$version" ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+  validate:
+    needs: candidate
+    uses: ./.github/workflows/validate.yml
+  stage:
+    needs: [candidate, validate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: maven-central
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: Build and verify release payload
+        env:
+          VERSION: ${{ needs.candidate.outputs.version }}
+        run: |
+          sh mvnw -B package
+          python3 scripts/package-contracts.py "target/universal-ai-film-contracts-$VERSION.jar" target/contracts.zip
+          mkdir -p release
+          cp target/*.jar target/contracts.zip pom.xml release/
+          (cd release && sha256sum *.jar contracts.zip pom.xml > SHA256SUMS)
+      - name: Sign and verify before staging
+        env:
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          VERSION: ${{ needs.candidate.outputs.version }}
+        run: |
+          sh mvnw -B -Pcentral-release verify
+          (cd release && sha256sum -c SHA256SUMS)
+          for file in release/*.jar; do
+            name=$(basename "$file")
+            cmp "$file" "target/$name"
+            gpg --batch --verify "target/$name.asc" "target/$name"
+          done
+          gpg --batch --verify target/*.pom.asc pom.xml
+      - name: Stage for manual Central approval
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          sh mvnw -B -Pcentral-release deploy
+          for file in release/*.jar; do
+            name=$(basename "$file")
+            cmp "$file" "target/$name"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contracts-release-${{ needs.candidate.outputs.version }}
+          path: release/
+          if-no-files-found: error
