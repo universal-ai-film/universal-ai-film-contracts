@@ -5,7 +5,7 @@
   <version>1.0.0</version>
   <dependencies>
     <dependency>
-      <groupId>com.universalaifilm</groupId>
+      <groupId>io.github.universal-ai-film</groupId>
       <artifactId>universal-ai-film-contracts</artifactId>
       <version>1.0.0-SNAPSHOT</version>
     </dependency>
