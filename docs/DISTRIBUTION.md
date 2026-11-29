@@ -12,7 +12,7 @@ Use pinned build tooling, deterministic archive settings and independent validat
 
 ## Consumption and publication
 
-Agent resolves the resource JAR at build time and validates locally using its own Java adapter. Director bundles verified standalone copies during packaging. Studio will pin the npm package when published for its implementation. Director V2.9 plans a separate resource-only Skills JAR for Agent; Contracts does not own skill content. No runtime network resolution or shared internal domain models.
+Agent resolves the resource JAR at build time and validates locally using its own Java adapter. Director bundles verified standalone copies during packaging. Studio will pin the npm package when published for its implementation. Director V2.8 plans a separate resource-only Skills JAR for Agent; Contracts does not own skill content. No runtime network resolution or shared internal domain models.
 
 Maven Central is the selected Java registry; the owner confirmed namespace verification. GitHub Releases is the selected ZIP channel; npmjs.com is the selected JavaScript registry. The owner confirmed creation of the npm organization. Maven publication is maintainer-confirmed; independent remote resolution remains pending. npm publication configuration is deferred. No credentials in source or logs; publication requires explicit owner approval. No paid services without separate approval.
 
