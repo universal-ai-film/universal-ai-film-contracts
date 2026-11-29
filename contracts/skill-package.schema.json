@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Director skill package manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_format_version",
+    "director_version",
+    "source_revision",
+    "contracts",
+    "skills",
+    "files"
+  ],
+  "properties": {
+    "package_format_version": {
+      "const": "1.0.0"
+    },
+    "director_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_version",
+        "sha256"
+      ],
+      "properties": {
+        "release_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "entrypoint",
+          "consumes",
+          "produces"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "universal-ai-film-director",
+              "film-storytelling",
+              "film-visual-direction",
+              "film-cinematography",
+              "film-video-production",
+              "film-sound-direction",
+              "film-continuity-qa"
+            ]
+          },
+          "entrypoint": {
+            "type": "string"
+          },
+          "consumes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "project-bible": {
+                "const": "2.0"
+              },
+              "handoff": {
+                "const": "2.0"
+              },
+              "project-snapshot": {
+                "const": "1.0"
+              }
+            }
+          },
+          "produces": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "project-bible": {
+                "const": "2.0"
+              },
+              "handoff": {
+                "const": "2.0"
+              },
+              "project-snapshot": {
+                "const": "1.0"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "universal-ai-film-director"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "entrypoint": {
+                  "const": "skills/universal-ai-film-director/SKILL.md"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "film-storytelling"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "entrypoint": {
+                  "const": "skills/film-storytelling/SKILL.md"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "film-visual-direction"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "entrypoint": {
+                  "const": "skills/film-visual-direction/SKILL.md"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "film-cinematography"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "entrypoint": {
+                  "const": "skills/film-cinematography/SKILL.md"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "film-video-production"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "entrypoint": {
+                  "const": "skills/film-video-production/SKILL.md"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "film-sound-direction"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "entrypoint": {
+                  "const": "skills/film-sound-direction/SKILL.md"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "film-continuity-qa"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "entrypoint": {
+                  "const": "skills/film-continuity-qa/SKILL.md"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "universal-ai-film-director"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "film-storytelling"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "film-visual-direction"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "film-cinematography"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "film-video-production"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "film-sound-direction"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "film-continuity-qa"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 7,
+      "maxProperties": 1024,
+      "propertyNames": {
+        "pattern": "^skills/(universal-ai-film-director|film-storytelling|film-visual-direction|film-cinematography|film-video-production|film-sound-direction|film-continuity-qa)/(SKILL\\.md|references/[a-z0-9-]+\\.md|assets/[a-z0-9-]+\\.(md|schema\\.json)|scripts/runtime\\.js)$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "required": [
+        "skills/universal-ai-film-director/SKILL.md",
+        "skills/film-storytelling/SKILL.md",
+        "skills/film-visual-direction/SKILL.md",
+        "skills/film-cinematography/SKILL.md",
+        "skills/film-video-production/SKILL.md",
+        "skills/film-sound-direction/SKILL.md",
+        "skills/film-continuity-qa/SKILL.md"
+      ]
+    }
+  }
+}
