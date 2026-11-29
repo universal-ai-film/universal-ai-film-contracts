@@ -14,23 +14,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Install validation dependencies
-        shell: bash
-        run: |
-          if test ! -f package-lock.json; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-            echo "::warning::Bootstrap lockfile is not committed; validation is provisional"
-          fi
-          npm ci --ignore-scripts --no-audit --no-fund
-      - name: Show bootstrap lockfile
-        if: always()
-        shell: bash
-        run: |
-          if test -f package-lock.json; then
-            cat package-lock.json
-          fi
+      - name: Install locked validation dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate contracts
         run: npm test
+      - name: Verify lockfile unchanged
+        run: git diff --exit-code -- package-lock.json
