@@ -6,8 +6,8 @@ on:
         description: 'Publish to npm (false validates only)'
         type: boolean
         default: false
-      bootstrap:
-        description: 'Use temporary npm token for first publication only'
+      verify_public:
+        description: 'Verify existing public npm release without publishing'
         type: boolean
         default: false
 permissions:
@@ -66,20 +66,37 @@ jobs:
       - name: Verify npm CLI supports trusted publishing
         run: node -e 'const v=require("child_process").execSync("npm --version").toString().trim().split(".").map(Number); if(v[0]<11 || (v[0]===11 && v[1]<5)) process.exit(1)'
       - name: Publish verified tarball (OIDC)
-        if: ${{ !inputs.bootstrap }}
         run: npm publish ./universal-ai-film-contracts-1.0.0.tgz --access public --provenance --ignore-scripts
-      - name: Bootstrap first publication
-        if: inputs.bootstrap
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+  verify-public:
+    needs: [validate, publish]
+    if: ${{ always() && github.ref == 'refs/heads/main' && needs.validate.result == 'success' && ((inputs.publish && needs.publish.result == 'success') || (!inputs.publish && inputs.verify_public && needs.publish.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-npm-package
+      - name: Verify public consumer without credentials
         run: |
-          test -n "$NODE_AUTH_TOKEN"
-          npm publish ./universal-ai-film-contracts-1.0.0.tgz --access public --provenance --ignore-scripts
-      - name: Verify public consumer
-        run: |
+          export npm_config_registry=https://registry.npmjs.org
+          export npm_config_userconfig=/dev/null
+          unset NODE_AUTH_TOKEN NPM_TOKEN
+          for attempt in {1..10}; do
+            if npm view @universal-ai-film/contracts@1.0.0 version --prefer-online --fetch-retries=0 --fetch-timeout=15000; then
+              break
+            fi
+            test "$attempt" -lt 10 || exit 1
+            sleep 15
+          done
           mkdir consumer
           cd consumer
           npm init -y
-          npm install --ignore-scripts --save-exact @universal-ai-film/contracts@1.0.0
-          npm pack @universal-ai-film/contracts@1.0.0 --ignore-scripts
+          npm install --ignore-scripts --save-exact @universal-ai-film/contracts@1.0.0 --prefer-online
+          npm pack @universal-ai-film/contracts@1.0.0 --ignore-scripts --prefer-online
           python3 ../scripts/verify-npm-parity.py universal-ai-film-contracts-1.0.0.tgz ../central.jar node_modules/@universal-ai-film/contracts
