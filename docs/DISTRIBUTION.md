@@ -12,9 +12,9 @@ Use pinned build tooling, deterministic archive settings and independent validat
 
 ## Consumption and publication
 
-Agent resolves the resource JAR at build time and validates locally using its own Java adapter. Director bundles verified standalone copies during packaging. Studio will pin the npm package when published for its implementation. Director V2.8 plans a separate resource-only Skills JAR for Agent; Contracts does not own skill content. No runtime network resolution or shared internal domain models.
+Agent resolves the resource JAR at build time and validates locally using its own Java adapter. Director and Studio pin the npm package at 1.0.0 after publication and verification. Director bundles verified standalone schema copies during packaging; no Maven or Java build requirement for Director. Director distributes portable skills through GitHub and Skills CLI; Agent plans generic local filesystem loading. No Skills Maven JAR. Existing manifest format remains unchanged; adoption is deferred until consumer requirements justify it. Contracts does not own skill content. No runtime network resolution or shared internal domain models.
 
-Maven Central is the selected Java registry; the owner confirmed namespace verification. GitHub Releases is the selected ZIP channel; npmjs.com is the selected JavaScript registry. The owner confirmed creation of the npm organization. Maven publication is maintainer-confirmed; independent remote resolution remains pending. npm publication configuration is deferred. No credentials in source or logs; publication requires explicit owner approval. No paid services without separate approval.
+Maven Central is the selected Java registry; the owner confirmed namespace verification. GitHub Releases is the selected ZIP channel; npmjs.com is the selected JavaScript registry. The owner confirmed creation of the npm organization. Maven publication is maintainer-confirmed; independent remote resolution remains pending. npm publication of 1.0.0 is planned now for Director and Studio, subject to schema byte parity with Maven and registry authorization; publication is not yet verified. No credentials in source or logs; publication requires explicit owner approval. No paid services without separate approval.
 
 ## Acceptance
 
