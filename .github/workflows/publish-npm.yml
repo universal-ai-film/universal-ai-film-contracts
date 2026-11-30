@@ -1,0 +1,73 @@
+name: Publish npm
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish to npm (false validates only)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: contracts-npm-publication
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Verify release baseline and pack
+        run: |
+          test "$(node -p "require('./package.json').version")" = 1.0.0
+          test "$(node -p "require('./package.json').name")" = '@universal-ai-film/contracts'
+          git diff --exit-code v1.0.0 HEAD -- contracts/
+          npm pack --ignore-scripts
+          curl --fail --silent --show-error --location --retry 3 https://repo.maven.apache.org/maven2/io/github/universal-ai-film/universal-ai-film-contracts/1.0.0/universal-ai-film-contracts-1.0.0.jar -o central.jar
+          python3 scripts/verify-npm-parity.py universal-ai-film-contracts-1.0.0.tgz central.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-npm-package
+          path: |
+            universal-ai-film-contracts-1.0.0.tgz
+            central.jar
+          if-no-files-found: error
+  publish:
+    needs: validate
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-npm-package
+      - name: Verify npm CLI supports trusted publishing
+        run: node -e 'const v=require("child_process").execSync("npm --version").toString().trim().split(".").map(Number); if(v[0]<11 || (v[0]===11 && v[1]<5)) process.exit(1)'
+      - name: Publish verified tarball
+        run: npm publish ./universal-ai-film-contracts-1.0.0.tgz --access public --provenance --ignore-scripts
+      - name: Verify public consumer
+        run: |
+          mkdir consumer
+          cd consumer
+          npm init -y
+          npm install --ignore-scripts --save-exact @universal-ai-film/contracts@1.0.0
+          npm pack @universal-ai-film/contracts@1.0.0 --ignore-scripts
+          python3 ../scripts/verify-npm-parity.py universal-ai-film-contracts-1.0.0.tgz ../central.jar node_modules/@universal-ai-film/contracts
