@@ -14,7 +14,7 @@ Technology-neutral, versioned interoperability specifications for AI filmmaking.
 
 </div>
 
-> **V1.0.0 — Maven Central publication confirmed by the maintainer.** Three filmmaking schemas are preserved unchanged from Director V2.7.0, alongside a generic skill package specification. Independent validation and distribution packaging are implemented; Independent remote consumer verification and portable release asset acceptance remain pending. npm publication is deferred until Studio needs it.
+> **V1.0.0 — Maven Central publication confirmed by the maintainer.** Three filmmaking schemas are preserved unchanged from Director V2.7.0, alongside a generic skill package specification. Independent validation and distribution packaging are implemented; Independent remote consumer verification and portable release asset acceptance remain pending. npm publication of the identical 1.0.0 schemas is now planned for Director and Studio; registry publication remains unverified.
 
 Maven coordinates: `io.github.universal-ai-film:universal-ai-film-contracts:1.0.0` ([Maven Central](https://central.sonatype.com/artifact/io.github.universal-ai-film/universal-ai-film-contracts/1.0.0)).
 
