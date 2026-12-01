@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Ecosystem coordination — required for maintainers and coding agents:** Read the [global roadmap](https://github.com/universal-ai-film) and [execution plan](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md) before starting or resuming work. Verify eligible EP package, dependencies and evidence. After acceptance, propose an organization status update with PR, SHA, evidence and next step. Resolve conflicts with owner; no automatic merge or release. Report inaccessible plans as blockers.
+
 ## Universal production direction — 2026-12-01
 
 Organization strategy: https://github.com/universal-ai-film/.github/blob/main/profile/README.md . This section governs future scope; historical release evidence and existing acceptance gates remain intact. AI-generated, live-action and hybrid are production profiles, not separate engines. Production type, visual medium, autonomy, budget and output are independent dimensions. Allow shot-level production methods and mixed asset origins; default legacy projects without silently changing approvals. No mandatory paid provider, account or external database for personal use. Creative approval, tool permission, spending and publication remain separate. Research competitors through documented, license-aware comparisons; measure installation, recovery, scoped revisions, portability, cost and independently reviewed film quality rather than claiming superiority. No implementation, release or paid execution is authorized by this roadmap.
