@@ -1,21 +1,20 @@
 # Distribution architecture
 
-## Decision
+The [canonical inventory](ARCHITECTURE.md#canonical-inventory) consists of handoff.schema.json, project-bible.schema.json, project-snapshot.schema.json and skill-package.schema.json under contracts/. Package those exact bytes and preserve relative references. [Local build commands](PACKAGING.md) and [publication procedures](PUBLICATION.md) provide operator detail. Treat 1.0.0 references to initial publication in those procedures as historical bootstrap guidance; never republish an existing version.
 
-Keep one canonical contracts/ directory. Node.js and Ajv validate schemas and fixtures with locked development dependencies. Maven packages the same files as a resource-only JAR; no Java source, Spring Boot, generated DTOs or runtime dependencies. A portable ZIP supports generic consumers. Director retains pinned standalone schema copies and verifies parity against the canonical release in CI. The prepared npm package `@universal-ai-film/contracts` is reserved for future Studio adoption; no npm publication is required now.
+| Channel | v1.0.0 coordinate or source | Canonical paths and evidence |
+| --- | --- | --- |
+| Maven Central | io.github.universal-ai-film:universal-ai-film-contracts:1.0.0 | Resource JAR at `contracts/<filename>`, with Maven identity, license and provenance. Companion source/doc artifacts are separate. Agent pins and validates resources locally. Owner confirmed Maven publication; independent published-byte parity remains open. |
+| npm | @universal-ai-film/contracts@1.0.0 | Tarball at `package/contracts/<filename>`; installed package exposes `contracts/<filename>`. Director's pinned resolution and parity of its three standalone schema copies were observed. This does not establish parity of every channel or every file. Studio is a planned consumer. |
+| GitHub portable ZIP | Release v1.0.0 is the baseline; portable archive verification is separate | Packaging emits `contracts/<filename>` with license, provenance and version metadata. Verify the approved GitHub release asset and its bytes independently; the existence of the release tag alone does not establish the asset inventory. |
 
-## Artifact contract
+Director ships standalone checked copies using its Node tooling. Consumers pin exact compatible releases and report the channel, digest and supported wire window. Resource packaging has no Java domain model or runtime service.
 
-Selected Maven coordinates: io.github.universal-ai-film:universal-ai-film-contracts:1.0.0. Package schemas at contracts/<filename> in the JAR, preserving relative references. Include license and version/provenance metadata. The ZIP uses the same schema paths. Keep wire schema versions distinct from artifact release versions.
+## Staging and independent verification
 
-Use pinned build tooling, deterministic archive settings and independent validation and packaging steps. CI must gate packaging on validation, compare extracted schema bytes against canonical sources, reject unexpected payloads and verify reproducibility. Publish checksums externally; do not embed a self-referential archive digest. Pin consumer dependencies and verify trusted release provenance.
+1. Approve an exact release tag/source commit and derive the canonical schema inventory with per-file SHA-256. Build and validate from the same commit using pinned tooling. Record source and candidate archive digests in external release evidence, never within the archive whose digest it declares.
+2. Stage through existing credential-scoped workflows. Inspect package inventories, expected license/provenance and dependency evidence, artifact identity and reproducibility on the supported build setup. Record exceptions and test clean consumer resolution. Approve publication separately.
+3. Independently retrieve the approved artifact from each registry or release endpoint with an exact version/asset identity. Verify archive digest against approved, authenticated release evidence and channel provenance, never a self-asserted manifest alone. Before extraction reject duplicate or unsafe entries and unexpected canonical paths. Compare the exact schema set and each file's original bytes against the tag without newline normalization.
+4. Record per-channel result, tag/commit, archive and schema hashes, verification date, commands and scope. Report partial evidence explicitly. If a candidate or published artifact differs, stop adoption, preserve evidence and resolve via a separately approved release. Do not change published v1.0.0.
 
-## Consumption and publication
-
-Agent resolves the resource JAR at build time and validates locally using its own Java adapter. Director and Studio pin the npm package at 1.0.0 after publication and verification. Director bundles verified standalone schema copies during packaging; no Maven or Java build requirement for Director. Director distributes portable skills through GitHub and Skills CLI; Agent plans generic local filesystem loading. No Skills Maven JAR. Existing manifest format remains unchanged; adoption is deferred until consumer requirements justify it. Contracts does not own skill content. No runtime network resolution or shared internal domain models.
-
-Maven Central is the selected Java registry; the owner confirmed namespace verification. GitHub Releases is the selected ZIP channel; npmjs.com is the selected JavaScript registry. The owner confirmed creation of the npm organization. Maven publication is maintainer-confirmed; independent remote resolution remains pending. npm publication of 1.0.0 is planned now for Director and Studio, subject to schema byte parity with Maven and registry authorization; publication is not yet verified. No credentials in source or logs; publication requires explicit owner approval. No paid services without separate approval.
-
-## Acceptance
-
-Locked npm install and schema tests pass; Maven packaging and ZIP creation pass; all canonical schema bytes match in Maven, ZIP and npm archives; repeated builds produce identical hashes under documented conditions; clean consumer resolution is demonstrated before adoption. Unknown versions remain rejected. Existing releases remain immutable.
+Normal PR jobs use locked validation dependencies and no release credentials. Release readiness includes dependency/license review, minimal workflow permissions, approved immutable action references when qualified, evidence for the actual staged artifacts and separate owner GO. CA-02a and CA-02b track remaining verification and workflow hardening. No workflow behavior changes in this documentation revision.
