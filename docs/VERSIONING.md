@@ -1,11 +1,19 @@
 # Versioning and compatibility
 
-Contracts releases use SemVer independently of product releases. Existing schema identifiers (including 2.0) are preserved during extraction; repository release versions are not wire schema versions.
+[Architecture](ARCHITECTURE.md) defines the inventory and local schema identifiers. Contracts releases use SemVer independently of products. Wire identity uses the document kind, canonical path and explicit wire version. Existing identifiers and local references are preserved. Package release, manifest format and individual document wire versions remain distinct.
 
-Each distribution declares its exact Contracts release and digest, package format version, source revision and skill inventory. Each skill declares the identifiers and wire versions it consumes and produces. Initially all skills use one pinned Contracts release. Consumers explicitly allow tested combinations; unknown combinations fail closed. Never resolve latest at runtime. Pin content for the lifetime of a run.
+Each distribution identifies its exact Contracts release, tag/source revision and trusted artifact digest in release evidence. Skill packages declare their package format and inventory; each skill declares consumed and produced wire kinds and versions. Consumers pin approved combinations, resolve references locally and retain selected content for the lifetime of a run. Do not resolve latest at runtime.
 
-A patch preserves accepted data and semantics. A minor extension requires demonstrated backward compatibility in the declared direction. Breaking wire or semantic changes require a major release. Optional fields can break closed schemas. Test both producer/consumer directions and document unsupported combinations. Never reinterpret existing published bytes.
+| Direction | Qualification |
+| --- | --- |
+| Backward reader | New consumer accepts the prior producer's supported documents and preserves their meaning. |
+| Forward reader | Prior consumer accepts new producer output within an explicitly supported window. If unsupported, retain older emission or report incompatibility. |
+| Same release | Pinned producer and reader agree on wire acceptance, formats and local references. |
 
-Contract PRs identify affected consumers and include positive and negative fixtures and compatibility evidence. Publish only after owner approval. Consumers upgrade through separate PRs; synchronized releases are not required. Older supported versions remain usable. Record exact source revisions and digests; a digest inside an untrusted archive is not a trust anchor.
+A patch preserves accepted data and semantics. A minor extension must demonstrate backward compatibility in the declared direction. Breaking wire or semantic changes require a major Contracts release and an explicit wire-version decision. An optional property can break a reader with additionalProperties set to false. A consumer's formatter, parser or domain check may constrain behavior further; document those layers separately.
 
-Imported schemas and skill content never confer execution authority. Resolve schema references locally from pinned resources; no automatic remote resolution. Each product owns its domain models and translates at its boundary.
+Contract PRs list affected consumers, support windows and both tested directions, with exact artifacts and fixture evidence. Older explicitly supported versions remain readable during the declared window. Consumers upgrade independently through separate PRs and reject unknown versions. Published v1.0.0 bytes and tags are immutable. Never overwrite, silently republish or reinterpret them.
+
+For migration, parse and validate the original with its pinned reader, preserve original bytes, create a deterministic copy with provenance, validate the target and report the change. Preserve supported IDs, revisions and approval meaning. Refuse ambiguous or lossy migration unless a separate user-directed projection explicitly declares loss. Deprecation records the supported window, replacement, consumer acceptance and removal conditions. Removal requires owner approval and evidence that supported callers retain a compatible path.
+
+Domain invariants and approvals remain product responsibilities. Imported records and skills cannot confer execution authority. See [distribution](DISTRIBUTION.md) for digest provenance and [roadmap](ROADMAP.md) for compatibility qualification.
