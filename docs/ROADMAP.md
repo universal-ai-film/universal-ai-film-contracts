@@ -71,3 +71,7 @@ The [historical roadmap](https://github.com/universal-ai-film/universal-ai-film-
 [Player](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md#track-g--player) is the final product to implement, after Studio and acceptance of the preceding product milestones. This planning entry adds no dependency to current releases.
 
 Define a versioned interchange format only when Studio has concrete exports. Test a linear film, a branching film with two endings and a broken destination. Preserve compatibility for existing projects without interactive metadata.
+
+### Player research after P3
+
+Start from two concrete Studio exports. Test stable identifiers for decisions, cuts and story revisions, then test how a sequel can declare which earlier outcomes it understands. A reader must distinguish optional history from required story data. Demonstrate that an older linear film still plays and an incompatible sequel offers a safe starting point. Publish shared schemas only after producer and consumer examples agree.
