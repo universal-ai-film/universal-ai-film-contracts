@@ -50,6 +50,7 @@ See [versioning policy](docs/VERSIONING.md).
 | C4 | Resource JAR, portable ZIP and publication preparation |
 | C5 | Initial release acceptance and publication |
 | Adoption | Director, Agent and Studio alignment |
+| [Player](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md#track-g--player) (planned last, after Studio) | Local film review, chapters, alternate cuts and viewer choices that change the story |
 
 See the [canonical roadmap](docs/ROADMAP.md).
 
