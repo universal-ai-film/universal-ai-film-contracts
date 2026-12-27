@@ -65,3 +65,9 @@ Cards below are future independently reviewable PRs unless stated. Their impleme
 **Tests and done.** Automate both directions and negative rights/provenance fixtures; manually review interpretation and portable export. Done with an approved support window and separately verified publication prerequisites. Prefer reader-first rollout; revert new emission while retaining supported readers.
 
 The [historical roadmap](https://github.com/universal-ai-film/universal-ai-film-contracts/blob/229deb0b329ad6dc81c9ce34b839949e80fa1040/docs/ROADMAP.md) preserves the prior extraction, publication and research context. Candidate formats such as Fountain/FDX, OpenTimelineIO, C2PA and OpenUSD require concrete consumer evidence. No new version, release or implementation beyond documentation is authorized by C-DOC.
+
+## Player handoff — deferred
+
+[Player](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md#track-g--player) is the final product to implement, after Studio and acceptance of the preceding product milestones. This planning entry adds no dependency to current releases.
+
+Define a versioned interchange format only when Studio has concrete exports. Test a linear film, a branching film with two endings and a broken destination. Preserve compatibility for existing projects without interactive metadata.

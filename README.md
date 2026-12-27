@@ -61,6 +61,7 @@ See the [canonical roadmap](docs/ROADMAP.md).
 | [Director](https://github.com/universal-ai-film/universal-ai-film-director) | Portable filmmaking skills and creative knowledge |
 | [Agent](https://github.com/universal-ai-film/universal-ai-film-agent) | Independent orchestration and execution authority |
 | [Studio](https://github.com/universal-ai-film/universal-ai-film-studio) | Visual workspace and human interaction |
+| [Player](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md#track-g--player) (planned last, after Studio) | Local film review, chapters, alternate cuts and viewer choices that change the story |
 
 ## 🛠️ Contributing
 
