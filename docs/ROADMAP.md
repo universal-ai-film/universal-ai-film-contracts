@@ -75,3 +75,10 @@ Define a versioned interchange format only when Studio has concrete exports. Tes
 ### Player research after P3
 
 Start from two concrete Studio exports. Test stable identifiers for decisions, cuts and story revisions, then test how a sequel can declare which earlier outcomes it understands. A reader must distinguish optional history from required story data. Demonstrate that an older linear film still plays and an incompatible sequel offers a safe starting point. Publish shared schemas only after producer and consumer examples agree.
+
+
+## Creative intelligence ecosystem coordination (2027-01-01)
+
+Review existing Contracts 1.0 compatibility for creative intent, approved decisions, shot plans and revisions with DIR-10/AGT-67. Add only demonstrated missing fields through backward-compatible evolution; no speculative schema changes.
+
+See [AGT-65](https://universal-ai-film.atlassian.net/browse/AGT-65) and [ecosystem roadmap amendment](https://universal-ai-film.atlassian.net/wiki/spaces/UAF/pages/524289). Preserve existing epics and release gates.
